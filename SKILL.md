@@ -22,11 +22,14 @@ npx skills add jon-salud/security-testing-skill
 
 ## Step 1 · Inspect Repo Surface
 
-Run the zero-dependency surface classifier first:
+Point `SKILL_DIR` at your installed skill directory (or run from a clone of `security-testing-skill`) and run the zero-dependency surface classifier against your target project:
 
 ```bash
-python3 scripts/audit_surface.py <target-repo-path>
+SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/security-testing-skill}"
+python3 "$SKILL_DIR/scripts/audit_surface.py" /path/to/your-project
 ```
+
+*(If running from inside a local clone of `security-testing-skill`, `python3 scripts/audit_surface.py /path/to/your-project` resolves from the skill root.)*
 
 ## Step 2 · Fan Out to Applicable Parallel Verifiers
 
